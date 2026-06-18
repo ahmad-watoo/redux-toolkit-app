@@ -1,6 +1,6 @@
 import {useDispatch, useSelector} from 'react-redux'
 import {addToCart, removeFromCart, ClearCart} from '../slices/cartSlice.js'
-
+import toast from "react-hot-toast";
 const products = [
     {id:1, name:"shirt", price:2300},
     {id:2, name:"shoes", price:2200},
@@ -15,10 +15,22 @@ function ProductList() {
     (total, item) => total + item.price * item.qty,
     0
   );
-
+  const handleAddToCart = (product) => {
+  dispatch(addToCart(product));
+  toast.success(`${product.name} added to cart`);
+};
+  const handleRemoveFromCart = (item) => {
+  dispatch(removeFromCart(item.id));
+  toast.error(`${item.name} removed from cart`);
+};
+ 
+const handleClearCart = () => {
+  dispatch(ClearCart());
+  toast.success("Cart Cleared");
+};
   return (
-    <div className="mx-auto max-w-5xl p-6">
-      <div className="grid gap-8 lg:grid-cols-2">
+    <div className="mx-auto max-w-5xl p-2">
+      <div className="grid gap-2 lg:grid-cols-2">
         {/* Products Card */}
         <div className="rounded-3xl bg-white p-6 shadow-xl">
           <h2 className="mb-6 text-2xl font-bold text-slate-800">
@@ -41,8 +53,8 @@ function ProductList() {
                 </div>
 
                 <button
-                  onClick={() => dispatch(addToCart(product))}
-                  className="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white transition hover:bg-indigo-700"
+                  onClick={handleAddToCart.bind(null, product)}
+                  className="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white transition hover:bg-indigo-700 whitespace-nowrap"
                 >
                   Add to Cart
                 </button>
@@ -53,12 +65,12 @@ function ProductList() {
 
         {/* Cart Card */}
         <div className="rounded-3xl bg-white p-6 shadow-xl">
-          <div className="mb-6 flex items-center justify-between">
+          <div className="mb-3 flex items-center justify-between">
             <h2 className="text-2xl font-bold text-slate-800">
               Shopping Cart
             </h2>
 
-            <span className="rounded-full bg-indigo-100 px-3 py-1 text-sm font-semibold text-indigo-600">
+            <span className="rounded-full bg-indigo-100 px-3 py-1 text-sm font-semibold text-indigo-600 whitespace-nowrap">
               {cartItems.length} Items
             </span>
           </div>
@@ -90,9 +102,7 @@ function ProductList() {
                     </div>
 
                     <button
-                      onClick={() =>
-                        dispatch(removeFromCart(item.id))
-                      }
+                      onClick={handleRemoveFromCart.bind(null, item)}
                       className="rounded-lg bg-red-500 px-4 py-2 text-white transition hover:bg-red-600"
                     >
                       Remove
@@ -101,8 +111,8 @@ function ProductList() {
                 ))}
               </div>
 
-              <div className="mt-6 border-t pt-6">
-                <div className="mb-4 flex items-center justify-between">
+              <div className="mt-3 border-t pt-3">
+                <div className="mb-2 flex items-center justify-between">
                   <span className="text-lg font-semibold text-slate-700">
                     Total
                   </span>
@@ -113,7 +123,7 @@ function ProductList() {
                 </div>
 
                 <button
-                  onClick={() => dispatch(ClearCart())}
+                  onClick={handleClearCart}
                   className="w-full rounded-xl bg-red-500 py-3 font-semibold text-white transition hover:bg-red-600"
                 >
                   Clear Cart
