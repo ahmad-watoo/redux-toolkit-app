@@ -1,17 +1,19 @@
-import { useDispatch, useSelector } from "react-redux";
-import { Login, Logout } from "../slices/authSlice.js";
+// import { useDispatch, useSelector } from "react-redux";
+import { login, logout } from "../slices/authSlice";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useAppSelector, useAppDispatch } from "../hooks";
+
 function AuthApp() {
   const [username, setUsername] = useState("");
   const [error, setError] = useState("");
 
-  const { user, isLoggedIn } = useSelector((state) => state.auth);
-  const dispatch = useDispatch();
+  const { user, isLoggedIn } = useAppSelector((state) => state.auth);
+  const dispatch = useAppDispatch();
 
   const handleLogin = () => {
     if (username === "Ahmad") {
-      dispatch(Login({ name: username }));
+      dispatch(login({ name: username }));
       toast.success("Login Successful 🎉");
       setError("");
       setUsername("");
@@ -35,7 +37,7 @@ function AuthApp() {
             </h2>
 
             <button
-              onClick={() => dispatch(Logout())}
+              onClick={() => dispatch(logout())}
               className="w-full rounded-xl bg-red-500 py-3 font-semibold text-white hover:bg-red-600 cursor-pointer transition duration-300 ease-in-out"
             >
               Logout

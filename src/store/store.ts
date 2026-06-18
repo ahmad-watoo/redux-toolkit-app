@@ -13,3 +13,7 @@ export const store = configureStore({
          posts: postsReducer
     }
 })
+
+// ADD THESE TWO TYPES — this is the key fix
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

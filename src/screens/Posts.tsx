@@ -1,19 +1,20 @@
 import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchPosts } from "../slices/postSlice.js";
-
+import { fetchPosts } from "../slices/postSlice";
+import { useAppSelector, useAppDispatch } from "../hooks";
 function Posts() {
-  const dispatch = useDispatch();
-  const { data, loading, error } = useSelector((state) => state.posts);
+  const dispatch = useAppDispatch();
+  const { data, loading, error } = useAppSelector((state) => state.posts);
 
-  const [expandedPosts, setExpandedPosts] = useState({});
+const [expandedPosts, setExpandedPosts] = useState<{
+  [key: number]: boolean;
+}>({});
 
   useEffect(() => {
     dispatch(fetchPosts());
   }, [dispatch]);
 
-  const togglePost = (id) => {
-    setExpandedPosts((prev) => ({
+  const togglePost = (id:any) => {
+    setExpandedPosts((prev:any) => ({
       ...prev,
       [id]: !prev[id],
     }));
@@ -42,7 +43,7 @@ function Posts() {
         Posts{" "}
       </h1>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {data.map((post) => {
+        {data.map((post:any) => {
           const isExpanded = expandedPosts[post.id];
           const shouldShowButton = post.body.length > 120;
 

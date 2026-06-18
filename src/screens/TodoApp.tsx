@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { addTodo, removeTodo, toggleTodo } from "../slices/todoSlice.js";
+import { addTodo, removeTodo, toggleTodo } from "../slices/todoSlice";
+import { useAppSelector, useAppDispatch } from "../hooks";
+
 import toast from "react-hot-toast";
 function TodoApp() {
   const [text, setText] = useState("");
-  const dispatch = useDispatch();
-  const todos = useSelector((state) => state.todos.items);
+  const dispatch = useAppDispatch();
+  const todos = useAppSelector((state) => state.todos.items);
 
   const handleAddTodo = () => {
     if (!text.trim()) {

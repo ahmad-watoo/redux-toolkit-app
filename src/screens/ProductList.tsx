@@ -1,6 +1,7 @@
-import {useDispatch, useSelector} from 'react-redux'
-import {addToCart, removeFromCart, ClearCart} from '../slices/cartSlice.js'
+import {addToCart, removeFromCart, ClearCart} from '../slices/cartSlice'
 import toast from "react-hot-toast";
+import { useAppSelector, useAppDispatch } from "../hooks";
+
 const products = [
     {id:1, name:"shirt", price:2300},
     {id:2, name:"shoes", price:2200},
@@ -8,18 +9,18 @@ const products = [
 ]
 
 function ProductList() {
-  const dispatch = useDispatch();
-  const cartItems = useSelector((state) => state.cart.items);
+  const dispatch = useAppDispatch();
+  const cartItems = useAppSelector((state) => state.cart.items);
 
   const totalPrice = cartItems.reduce(
     (total, item) => total + item.price * item.qty,
     0
   );
-  const handleAddToCart = (product) => {
+  const handleAddToCart = (product:any) => {
   dispatch(addToCart(product));
   toast.success(`${product.name} added to cart`);
 };
-  const handleRemoveFromCart = (item) => {
+  const handleRemoveFromCart = (item:any) => {
   dispatch(removeFromCart(item.id));
   toast.error(`${item.name} removed from cart`);
 };
